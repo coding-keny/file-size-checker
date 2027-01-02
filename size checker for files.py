@@ -42,7 +42,7 @@ elif selection == "duplicated files":
   for i in range(len(file_collector)-1):
     for j in range(i+1, len(file_collector)):
       try:
-        if file_collector[i] == file_collector[j] and os.path.getsize(os.path.join(file_name[i], file_collector[i])) == os.path.getsize(os.path.join(file_name[j], file_collector[j])):
+        if file_collector[i] in file_collector[j] and os.path.getsize(os.path.join(file_name[i], file_collector[i])) == os.path.getsize(os.path.join(file_name[j], file_collector[j])):
           duplicated_files_list["the location is "+os.path.join(file_name[i], file_collector[i]) +" and its bytes are"] = str(os.path.getsize(os.path.join(file_name[i], file_collector[i])))+" it duplicated with the file in "+os.path.join(file_name[j], file_collector[j])+" and it has "+str(os.path.getsize(os.path.join(file_name[j], file_collector[j])))+" bytes"
       except (FileNotFoundError, PermissionError, OSError):
         pass
